@@ -1,0 +1,33 @@
+kind: corpus
+output: data/datasets/prepared
+tokenizer: artifacts/tokenizer_v1_2
+seed: 42
+split_ratios: {train: 0.9, val: 0.05, test: 0.05}
+normalize: t2s
+near_similarity: 0.90
+max_unk_ratio: 0.02
+sources:
+  - paths:
+      - "data/datasets/raw/chinese-poetry/全唐诗/poet.tang.*.json"
+      - "data/datasets/raw/chinese-poetry/全唐诗/poet.song.*.json"
+    format: chinese_poetry
+    genre: shi
+    origin: https://github.com/chinese-poetry/chinese-poetry
+    version: b8594f81a89752241442f2ce267d6f66f96704ee
+    license: MIT
+    license_basis: https://github.com/chinese-poetry/chinese-poetry/blob/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE
+  - paths: ["data/datasets/raw/chinese-poetry/宋词/ci.song.*.json"]
+    format: chinese_poetry
+    genre: ci
+    origin: https://github.com/chinese-poetry/chinese-poetry
+    version: b8594f81a89752241442f2ce267d6f66f96704ee
+    license: MIT
+    license_basis: https://github.com/chinese-poetry/chinese-poetry/blob/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE
+  - paths: ["data/datasets/raw/chinese-poetry/元曲/yuanqu.json"]
+    format: chinese_poetry
+    genre: qu
+    dynasty: yuan
+    origin: https://github.com/chinese-poetry/chinese-poetry
+    version: b8594f81a89752241442f2ce267d6f66f96704ee
+    license: MIT
+    license_basis: https://github.com/chinese-poetry/chinese-poetry/blob/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE

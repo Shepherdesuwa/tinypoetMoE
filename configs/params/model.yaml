@@ -1,0 +1,13 @@
+n_layer: 8
+d_model: 512
+n_head: 8
+d_head: 64
+d_ff: 1536
+dense_ffn_layers: [1, 3, 5, 7]
+moe_ffn_layers: [2, 4, 6, 8]
+moe_num_experts: 3
+routing: learned
+max_context: 512
+rope_theta: 10000.0
+norm_eps: 0.000001
+dropout: 0.0

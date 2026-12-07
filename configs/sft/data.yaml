@@ -1,0 +1,81 @@
+output: data/datasets/sft_psi_18k
+work: outputs/sft-psi-18k-data
+meter_seed: data/datasets/sft_diverse_37k
+references: outputs/sft-mixed-36k-work/references
+verse_data: data/datasets/verse_prepared
+mixed_data: data/datasets/mixed_prepared
+reference: data/datasets/raw/chinese-word-rhyme
+tokenizer: artifacts/tokenizer_v1_2
+context_length: 512
+max_unk_ratio: 0.0
+seed: 84
+train_per_genre: 6000
+holdout_per_genre: 240
+pilot_per_label: 3
+pilot_rounds: 3
+request_items: 12
+workers: 72
+rounds: 22
+ci_tunes:
+  浣溪沙: 1
+  卜算子: 1
+  临江仙: 8
+  如梦令: 1
+  蝶恋花: 1
+  西江月: 1
+  水调歌头: 1
+  鹧鸪天: 1
+  菩萨蛮: 1
+  点绛唇: 1
+  减字木兰花: 1
+  清平乐: 1
+  念奴娇: 1
+  朝中措: 1
+  好事近: 1
+  谒金门: 1
+  渔家傲: 1
+  踏莎行: 1
+  玉楼春: 1
+  南歌子: 1
+  生查子: 1
+  阮郎归: 1
+  采桑子: 1
+  小重山: 1
+  长相思: 1
+  江城子: 5
+  破阵子: 1
+  虞美人: 1
+  忆江南: 1
+  满江红: 1
+# The seed meters retain the exact northern score or exemplar and its source.
+qu_modes:
+  天净沙: 越调
+  山坡羊: 中吕
+  水仙子: 双调
+  四块玉: 南吕
+  折桂令: 双调
+  新水令: 双调
+  雁儿落: 双调
+  点绛唇: 仙吕
+  滚绣球: 正宫
+  倘秀才: 正宫
+  端正好: 正宫
+  粉蝶儿: 中吕
+  上小楼: 中吕
+  赏花时: 仙吕
+  一枝花: 南吕
+  后庭花: 仙吕
+  寄生草: 仙吕
+  斗鹌鹑: 中吕
+  鹊踏枝: 仙吕
+  隔尾: 南吕
+  小梁州: 正宫
+  满庭芳: 中吕
+  脱布衫: 正宫
+  十二月: 中吕
+  醉太平: 正宫
+  金蕉叶: 越调
+  叨叨令: 正宫
+  梧叶儿: 商调
+  白鹤子: 正宫
+  夜行船: 双调

@@ -1,0 +1,132 @@
+\documentclass[10pt,tikz,border=3pt]{standalone}
+\usepackage{fontspec}
+\usepackage{amsfonts}
+\setsansfont{Noto Sans CJK SC}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ink}{HTML}{202C3B}
+\definecolor{muted}{HTML}{4F6072}
+\definecolor{rule}{HTML}{C8D4DE}
+\definecolor{outline}{HTML}{74879A}
+\definecolor{neutral}{HTML}{F4F7FA}
+\definecolor{stack}{HTML}{F3F7F8}
+\definecolor{attention}{HTML}{EDF2F7}
+\definecolor{route}{HTML}{19645F}
+\definecolor{routefill}{HTML}{E2F1ED}
+\definecolor{gate}{HTML}{537C79}
+
+\newcommand{\detail}[1]{{\fontsize{8.3}{10.6}\selectfont\color{muted}#1}}
+\newcommand{\panelheading}[4]{%
+  \node[anchor=base west,inner sep=0pt] at (#1,7.64)
+    {\textbf{\large #3}\hspace{6pt}\textbf{#4}};
+  \draw[rule,line width=.55pt] (#1,7.39) -- (#2,7.39);
+}
+
+\tikzset{
+  module/.style={
+    draw=outline, fill=neutral, text=ink, line width=.55pt,
+    rounded corners=2.3pt, minimum width=2.64cm,
+    minimum height=.60cm, inner xsep=5pt, inner ysep=3.1pt, align=center
+  },
+  norm/.style={module, minimum width=1.90cm, minimum height=.48cm, fill=white},
+  dense/.style={module, fill=attention},
+  sparse/.style={module, draw=route, fill=routefill},
+  inactive expert/.style={module, minimum width=1.37cm, minimum height=.80cm, fill=white},
+  input/.style={module, fill=white, minimum height=.48cm},
+  operator/.style={
+    circle, draw=outline, fill=white, line width=.55pt,
+    minimum size=4.4mm, inner sep=0pt
+  },
+  flow/.style={draw=ink, line width=.66pt, -{Stealth[length=1.65mm,width=1.25mm]}},
+  residual/.style={flow, draw=muted, rounded corners=3pt},
+  active/.style={flow, draw=route, line width=.90pt},
+  probability/.style={flow, draw=gate, densely dashed, line width=.63pt, rounded corners=3pt},
+  candidate/.style={draw=outline, line width=.58pt, densely dotted, rounded corners=2.6pt},
+  note/.style={font=\sffamily\small, text=muted, inner sep=1pt, align=center}
+}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, text=ink, line cap=round]
+  \path[use as bounding box] (-.16,-.14) rectangle (15.53,8.06);
+
+  \panelheading{.17}{4.38}{a}{模型主干}
+  \panelheading{4.92}{9.01}{b}{解码块}
+  \panelheading{9.55}{15.25}{c}{Top-1 专家路由}
+
+  % The dense/sparse pair is repeated in sequence.
+  \fill[stack,rounded corners=4pt] (.78,2.04) rectangle (3.72,4.36);
+  \node[input] (ids) at (2.25,.75) {\(x_1\qquad x_2\qquad\cdots\qquad x_T\)};
+  \node[note] at (2.25,.25) {输入词元 \(\cdot\ T\leq512\)};
+  \node[module] (embedding) at (2.25,1.61) {词元嵌入};
+  \node[dense] (dense) at (2.25,2.59)
+    {SwiGLU 解码块\\[.4pt]\detail{第 1、3、5、7 层}};
+  \node[sparse] (sparse) at (2.25,3.78)
+    {MoE 解码块\\[.4pt]\detail{第 2、4、6、8 层}};
+  \node[module,fill=white] (finalnorm) at (2.25,4.84) {最终 RMSNorm};
+  \node[module] (head) at (2.25,5.66) {LM Head};
+  \node[align=center] (logits) at (2.25,6.66)
+    {词表分数 \(\mathbf Z\)\\[.4pt]\detail{\(V=22{,}566\)}};
+
+  \draw[flow] (ids) -- (embedding);
+  \draw[flow] (embedding) -- (dense);
+  \draw[flow] (dense) -- (sparse);
+  \draw[flow] (sparse) -- (finalnorm);
+  \draw[flow] (finalnorm) -- (head);
+  \draw[flow] (head) -- (logits);
+  \draw[outline,line width=.58pt]
+    (3.80,2.11) -- (3.97,2.11) -- (3.97,4.29) -- (3.80,4.29);
+  \node[note,right=2pt] at (3.97,3.20) {\(\times4\)};
+  \draw[muted,line width=.55pt,densely dashed,rounded corners=2.8pt]
+    (embedding.west) -- (.43,1.61) -- (.43,5.66) -- (head.west);
+  \node[note,fill=white] at (.43,3.63) {\(W_{\mathrm{emb}}\)};
+
+  % Both sublayers use pre-normalization and independent residual adds.
+  \node (blockin) at (7.00,.75) {\(\mathbf x_{\ell}\)};
+  \node[norm] (norm1) at (7.00,1.60) {RMSNorm};
+  \node[dense] (attn) at (7.00,2.52)
+    {因果多头自注意力\\[.4pt]\detail{RoPE · \(8\) 头 \(\times\,64\)}};
+  \node[operator] (add1) at (7.00,3.38) {\(+\)};
+  \node[norm] (norm2) at (7.00,4.12) {RMSNorm};
+  \node[dense] (ffn) at (7.00,5.02)
+    {前馈子层\\[.4pt]\detail{SwiGLU 或 MoE}};
+  \node[operator] (add2) at (7.00,5.88) {\(+\)};
+  \node (blockout) at (7.00,6.66) {\(\mathbf x_{\ell+1}\)};
+
+  \draw[flow] (blockin) -- (norm1);
+  \draw[flow] (norm1) -- (attn);
+  \draw[flow] (attn) -- (add1);
+  \draw[flow] (add1) -- (norm2);
+  \draw[flow] (norm2) -- (ffn);
+  \draw[flow] (ffn) -- (add2);
+  \draw[flow] (add2) -- (blockout);
+  \draw[residual] (7.00,1.12) -- (5.25,1.12) |- (add1.west);
+  \draw[residual] (7.00,3.74) -- (5.25,3.74) |- (add2.west);
+  \fill[ink] (7.00,1.12) circle[radius=.84pt] (7.00,3.74) circle[radius=.84pt];
+  \node[note] at (7.00,.25) {Pre-RMSNorm};
+
+  % The example activates the middle expert. Only its output is evaluated.
+  \node (routein) at (12.25,.75) {\(\mathbf h\in\mathbb R^{512}\)};
+  \node[note] at (12.25,.25) {单个词元的隐藏状态};
+  \node[sparse,minimum width=3.62cm] (router) at (12.25,1.77)
+    {路由器\\[.4pt]\detail{Linear \(512\!\to\!3\) \(\to\) Softmax}};
+  \node[inactive expert] (expert0) at (10.54,3.40)
+    {\(E_0\)\\[.4pt]\detail{SwiGLU}};
+  \node[sparse,minimum width=1.37cm,minimum height=.80cm] (expert1) at (12.25,3.40)
+    {\(E_1\)\\[.4pt]\detail{SwiGLU}};
+  \node[inactive expert] (expert2) at (13.96,3.40)
+    {\(E_2\)\\[.4pt]\detail{SwiGLU}};
+  \node[operator,draw=route,text=route] (multiply) at (12.25,4.91) {\(\times\)};
+  \node[note] (position) at (12.25,5.78) {回填至原词元位置};
+  \node (routeout) at (12.25,6.66) {\(p_eE_e(\mathbf h)\)};
+
+  \draw[flow] (routein) -- (router);
+  \draw[candidate] ([xshift=-12mm]router.north) -- ++(0,.32) -| (expert0.south);
+  \draw[candidate] ([xshift=12mm]router.north) -- ++(0,.32) -| (expert2.south);
+  \draw[active] (router) -- node[left=2.5pt,note,text=route] {\(e=1\)} (expert1);
+  \draw[active] (expert1) -- (multiply);
+  \draw[probability] (router.east) -- (15.10,1.77) |- (multiply.east);
+  \node[note,above=2pt,text=route] at (14.48,4.91) {\(p_e\)};
+  \draw[active] (multiply) -- (position);
+  \draw[active] (position) -- (routeout);
+\end{tikzpicture}
+\end{document}

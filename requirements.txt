@@ -1,0 +1,15 @@
+torch==2.5.1
+transformers==4.57.1
+datasets==3.6.0
+numpy==1.26.4
+PyYAML==6.0.2
+tqdm==4.67.1
+safetensors==0.6.2
+tensorboard==2.19.0
+matplotlib==3.9.2
+opencc-python-reimplemented==0.1.7
+rapidfuzz==3.13.0
+requests==2.32.3
+beautifulsoup4==4.15.0
+
+pyahocorasick==2.2.0

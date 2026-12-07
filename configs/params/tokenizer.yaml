@@ -1,0 +1,7 @@
+output: artifacts/tokenizer_v1_2
+base_vocab: artifacts/tokenizer/vocab.txt
+repository: uer/gpt2-chinese-poem
+revision: 6335c88ef6a3362dcdf2e988577b7bafeda6052b
+sha256: 159739647f317a03e6c1e7fe7de6f9daf97f78fa6e4596f4da3979a85cdc8832
+license_basis: https://huggingface.co/uer/gpt2-chinese-poem/blob/6335c88ef6a3362dcdf2e988577b7bafeda6052b/README.md
+rare_samples: ["兕", "觥", "鬱", "獨", "龘", "𠮷"]

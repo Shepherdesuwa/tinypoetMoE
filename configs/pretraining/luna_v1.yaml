@@ -1,0 +1,33 @@
+device: cuda:1
+precision: bf16
+seed: 42
+model_config: configs/params/model.yaml
+tokenizer: artifacts/tokenizer_v1_2
+data: data/datasets/pretraining/packed
+output_root: outputs/pretraining
+context_length: 512
+batch_size: 32
+grad_accum: 4
+adamw_betas: [0.9, 0.95]
+adamw_epsilon: 0.00000001
+weight_decay: 0.1
+warmup_fraction: 0.02
+gradient_clip: 1.0
+router_balance_weight: 0.01
+eval_every: 100
+pretrain:
+  lr: 0.0003
+  min_lr: 0.00003
+  token_budget: 300000000
+  phases:
+    - {end: 250000000, weights: {prose: 0.90, shi: 0.05, ci: 0.03, qu: 0.02}}
+    - {end: 300000000, weights: {prose: 0.70, shi: 0.15, ci: 0.09, qu: 0.06}}
+  milestones: [100000000, 250000000, 300000000]
+  validation_packs_per_domain: 128
+continuation:
+  lr: 0.0001
+  token_budget: 500000000
+  phases:
+    - {end: 450000000, weights: {prose: 0.90, shi: 0.05, ci: 0.03, qu: 0.02}}
+    - {end: 500000000, weights: {prose: 0.70, shi: 0.15, ci: 0.09, qu: 0.06}}
+  milestones: [400000000, 450000000, 500000000]

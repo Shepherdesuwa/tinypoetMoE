@@ -1,0 +1,23 @@
+device: cuda:1
+precision: bf16
+seed: 42
+model_config: configs/params/model.yaml
+tokenizer: artifacts/tokenizer_v1_2
+data: data/datasets/sft/luna_v1
+output_root: outputs/sft
+context_length: 512
+batch_size: 32
+grad_accum: 2
+adamw_betas: [0.9, 0.95]
+adamw_epsilon: 1.0e-08
+weight_decay: 0.1
+warmup_fraction: 0.02
+gradient_clip: 1.0
+router_balance_weight: 0.01
+eval_every: 100
+sft:
+  lr: 0.00005
+  min_lr: 0.000005
+  epochs: 10
+  patience: 3
+  validate_first_step: true

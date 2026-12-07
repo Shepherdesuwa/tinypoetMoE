@@ -1,0 +1,10 @@
+device: cuda:1
+precision: auto
+seed: 42
+batch_size: 4
+data: data/datasets/sft/luna_v1
+split: test
+max_new_tokens: 128
+temperature: 0.8
+top_k: 40
+generation_context: null

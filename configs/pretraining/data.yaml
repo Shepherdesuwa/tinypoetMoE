@@ -1,0 +1,13 @@
+raw: data/datasets/raw
+output: data/datasets/mixed_prepared
+verse_output: data/datasets/verse_prepared
+tokenizer: artifacts/tokenizer_v1_2
+context_length: 512
+prose_workers: 8
+seed: 42
+split_ratios: {train: 0.9, val: 0.05, test: 0.05}
+max_unk_ratio: 0.02
+excluded_book_categories: [KR1c, KR4a, KR4g, KR4j]
+mixed_anthology_categories: [KR4b, KR4c, KR4d, KR4e, KR4f, KR4h]
+prose_anthology_titles: "古文|文钞|奏议|四六|奏疏|唐文|宋文|文粹|尺牍|碑志"
+verse_sources: configs/params/data.yaml

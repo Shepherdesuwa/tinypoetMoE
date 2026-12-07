@@ -1,0 +1,12 @@
+/artifacts/
+/data/datasets/
+/outputs/
+/.venv/
+/Miniconda3-*.sh
+
+# Personal report and local credentials
+/docs/作业三-TinyPoet-MoE-实验报告.*
+.env
+.env.*
+*.pem
+*.key

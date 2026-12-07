@@ -1,0 +1,28 @@
+output: data/datasets/raw
+sources:
+  - repository: chinese-poetry/chinese-poetry
+    revision: b8594f81a89752241442f2ce267d6f66f96704ee
+    directory: chinese-poetry
+    license: MIT
+    min_files: 338
+    patterns: ["全唐诗/poet.tang.*.json", "全唐诗/poet.song.*.json", "宋词/ci.song.*.json", "元曲/yuanqu.json"]
+  - repository: tokushige-koyasan/kr1-corpus
+    revision: 59cdc9cbcc17a2f1e4ee00d4e3e98e974e54a736
+    directory: kanripo-kr1
+    license: CC-BY-SA-4.0
+  - repository: tokushige-koyasan/kr2-corpus
+    revision: 5bba3b36a3c821154eaac3606974667d6a43debe
+    directory: kanripo-kr2
+    license: CC-BY-SA-4.0
+  - repository: tokushige-koyasan/kr3-corpus
+    revision: 842d92140614d9ccf7453a4cac7c0d02fad1c5ef
+    directory: kanripo-kr3
+    license: CC-BY-SA-4.0
+  - repository: tokushige-koyasan/kr4-corpus
+    revision: 40b78a368a1ce009d723107ff61a7c5ca2db1ad7
+    directory: kanripo-kr4
+    license: CC-BY-SA-4.0
+  - repository: Cohenjikan/shiyun-corpus
+    revision: 300c2cd81f7767013bfa8e9e4b48b0e8f7f803e9
+    directory: shiyun-corpus
+    license: public-layer per-record
